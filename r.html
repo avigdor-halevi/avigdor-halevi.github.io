@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>אישור הגעה — בר המצווה של אביגדור</title>
+<meta property="og:title" content="אישור הגעה — בר המצווה של אביגדור הלוי נ&quot;י">
+<meta property="og:description" content="יום רביעי ו' בטבת תשפ&quot;ז (16.12.26) · אולם כרמים, גבעת זאב">
+<meta property="og:image" content="https://chp-migun.github.io/avigdor/og.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700&family=Heebo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="common.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <img class="thumb" src="invite.jpg" alt="">
+  <div id="form">
+    <h1>אישור הגעה</h1>
+    <p class="sub" style="margin-bottom:6px">בר המצווה של אביגדור הלוי נ"י · 16.12.26</p>
+    <label for="name">שם</label>
+    <input id="name" placeholder="למשל: משפחת כהן" autocomplete="name">
+    <label>מגיעים?</label>
+    <div class="seg" id="seg">
+      <button type="button" data-v="yes" class="on">נגיע בשמחה</button>
+      <button type="button" data-v="no">לא נוכל להגיע</button>
+    </div>
+    <div id="cntwrap">
+      <label style="text-align:center">כמה תהיו?</label>
+      <div class="stepper"><button type="button" id="plus" aria-label="עוד אחד">+</button><b id="cnt">2</b><button type="button" id="minus" aria-label="אחד פחות">−</button></div>
+    </div>
+    <button class="btn" id="send" style="margin-top:24px">שליחה</button>
+  </div>
+  <div class="done" id="done" hidden>
+    <div class="mark">✓</div>
+    <h1 id="t1"></h1>
+    <p class="sub" id="t2"></p>
+    <a class="btn" id="cal">להוסיף גם ליומן</a>
+  </div>
+</div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cnt = 2, coming = 'yes';
+  $('name').value = BM.LS.get('bm_name')||'';
+  $('plus').onclick = function(){ if(cnt<30){ cnt++; $('cnt').textContent=cnt; } };
+  $('minus').onclick = function(){ if(cnt>1){ cnt--; $('cnt').textContent=cnt; } };
+  [].forEach.call($('seg').children, function(b){
+    b.onclick = function(){
+      coming = b.getAttribute('data-v');
+      [].forEach.call($('seg').children, function(x){ x.classList.toggle('on', x===b); });
+      $('cntwrap').style.display = coming==='yes' ? '' : 'none';
+    };
+  });
+  $('cal').href = BM.link('y');
+  $('send').onclick = function(){
+    var n = $('name').value.trim().slice(0,60);
+    if(!n){ $('name').focus(); return; }
+    BM.LS.set('bm_name', n);
+    BM.log('rsvp', coming==='yes' ? 'מגיעים' : 'לא מגיעים', coming==='yes' ? cnt : 0, n);
+    $('form').hidden = true; $('done').hidden = false;
+    if(coming==='yes'){ $('t1').textContent = 'תודה, '+n+'!'; $('t2').textContent = 'נשמח לראותכם · '+cnt+' משתתפים'; }
+    else { $('t1').textContent = 'תודה שעדכנתם'; $('t2').textContent = 'נתראה בשמחות'; $('cal').hidden = true; }
+  };
+})();
+</script>
+</body>
+</html>

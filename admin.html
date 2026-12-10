@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ניהול ההזמנה — בר המצווה של אביגדור</title>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+  :root{--ink:#14254f;--bg:#f7f3ea;--line:#e6dcc6;--ok:#1d7a4a;--no:#a33}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Heebo,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+  header{background:var(--ink);color:#fff;padding:20px 16px 0;text-align:center}
+  header h1{font-family:"Frank Ruhl Libre",serif;font-size:24px}
+  header p{font-size:14px;opacity:.7;margin-top:2px}
+  .tabs{display:flex;justify-content:center;gap:4px;margin-top:14px}
+  .tabs button{border:none;background:transparent;color:#fff;opacity:.7;font:inherit;font-weight:700;font-size:16px;padding:12px 18px;border-radius:12px 12px 0 0;cursor:pointer}
+  .tabs button.on{background:var(--bg);color:var(--ink);opacity:1}
+  .wrap{max-width:900px;margin:0 auto;padding:16px 14px 60px}
+  .note{background:#fff7df;border:1px solid #ecd9a3;border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:14px;line-height:1.6}
+  .note.err{background:#fde8e8;border-color:#f0b9b9}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+  .kpi b{display:block;font-size:30px;line-height:1.2}
+  .kpi span{font-size:13px;opacity:.7}
+  .kpi.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:30px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .grow{flex:1}
+  .search{border:1px solid var(--line);border-radius:30px;padding:8px 14px;font:inherit;font-size:14px;min-width:150px;background:#fff}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  th,td{padding:11px 10px;text-align:right;font-size:14px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{background:#faf6ea;font-size:13px}
+  tr:last-child td{border-bottom:none}
+  td.nm{font-weight:700}
+  .y{color:var(--ok);font-weight:700}.n{color:var(--no);font-weight:700}.m{opacity:.4}
+  .sm{display:block;font-size:12px;opacity:.6;font-weight:400}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap}
+  .btn.wa{background:#25D366;color:#fff}
+  .btn.lt{background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .btn.dk{background:var(--ink);color:#fff}
+  textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink);line-height:1.6}
+  h2{font-size:18px;margin:20px 0 8px}
+  .hint{font-size:13px;opacity:.65;margin:6px 2px 0;line-height:1.6}
+  tr.sent td{background:#f3faf5}
+  .foot{margin-top:12px;font-size:13px;opacity:.6;text-align:center}
+  .preview{display:flex;gap:12px;align-items:flex-start;background:#e7ddd0;border-radius:14px;padding:12px}
+  .bubble{background:#fff;border-radius:10px;padding:6px;max-width:300px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+  .bubble img{display:block;width:100%;border-radius:7px}
+  .bubble pre{white-space:pre-wrap;font:inherit;font-size:13.5px;line-height:1.45;padding:6px 4px 2px;direction:rtl}
+  .bubble pre a{color:#027eb5;word-break:break-all}
+  @media (max-width:640px){ .hide-m{display:none} th,td{padding:9px 7px;font-size:13px} .preview{justify-content:center} }
+</style>
+</head>
+<body>
+<header>
+  <h1>ניהול ההזמנה</h1>
+  <p>בר המצווה של אביגדור · 16.12.26 · אולם כרמים</p>
+  <div class="tabs"><button class="on" data-t="send">שליחה</button><button data-t="who">מי הגיב</button></div>
+</header>
+
+<!-- ===== שליחה ===== -->
+<div class="wrap" id="t-send">
+  <div class="note" id="share-note"></div>
+
+  <h2>1. רשימת המוזמנים</h2>
+  <textarea id="list" rows="6" placeholder="שורה לכל מוזמן: שם, טלפון&#10;משפחת כהן, 0501234567&#10;דוד ושרה לוי, 052-7654321&#10;סבא וסבתא"></textarea>
+  <p class="hint">הטלפון לא חובה. השם יופיע בהודעה ("שלום משפחת כהן") וגם בלשונית "מי הגיב".</p>
+
+  <h2>2. שליחה לכל מוזמן</h2>
+  <div class="bar"><span class="hint" id="sent-count"></span></div>
+  <table><thead><tr><th>שם</th><th class="hide-m">טלפון</th><th></th></tr></thead><tbody id="send-rows"></tbody></table>
+
+  <h2>3. כך זה ייראה בוואטסאפ</h2>
+  <div class="preview"><div class="bubble"><img src="invite.jpg" alt=""><pre id="pv"></pre></div></div>
+
+  <h2>4. לקבוצה או לרשימת תפוצה (בלי שם)</h2>
+  <p class="hint">שולחים את התמונה ומדביקים את הכיתוב מתחתיה. מי שילחץ מכאן יתבקש לכתוב את שמו רק באישור ההגעה.</p>
+  <div class="bar" style="margin-top:8px">
+    <button class="btn dk" id="gen-share">שיתוף התמונה עם הכיתוב</button>
+    <button class="btn lt" id="gen-copy">העתקת הכיתוב</button>
+    <a class="btn lt" href="invite.jpg" download="הזמנה-אביגדור.jpg">הורדת התמונה</a>
+  </div>
+
+  <h2>נוסח הכיתוב</h2>
+  <textarea id="tpl" rows="15"></textarea>
+  <p class="hint">{שם} — שם המוזמן · {יומן} {ניווט} {אישור} — הקישורים האישיים שלו. <a href="#" id="tpl-reset">לחזור לנוסח המקורי</a></p>
+</div>
+
+<!-- ===== מי הגיב ===== -->
+<div class="wrap" id="t-who" hidden>
+  <div id="msg"></div>
+  <div class="kpis">
+    <div class="kpi main"><b id="k-people">0</b><span>משתתפים שאישרו</span></div>
+    <div class="kpi"><b id="k-cal">0</b><span>הוסיפו ליומן</span></div>
+    <div class="kpi"><b id="k-yes">0</b><span>אישרו הגעה</span></div>
+    <div class="kpi"><b id="k-no">0</b><span>לא יגיעו</span></div>
+    <div class="kpi"><b id="k-wait">0</b><span>עוד לא לחצו</span></div>
+  </div>
+  <div class="bar">
+    <button class="chip on" data-f="all">כולם</button>
+    <button class="chip" data-f="cal">הוסיפו ליומן</button>
+    <button class="chip" data-f="yes">מגיעים</button>
+    <button class="chip" data-f="no">לא מגיעים</button>
+    <button class="chip" data-f="none">עוד לא לחצו</button>
+    <span class="grow"></span>
+    <input class="search" id="q" placeholder="חיפוש שם">
+  </div>
+  <table>
+    <thead><tr><th>שם</th><th>יומן</th><th>אישור הגעה</th><th class="hide-m">ניווט</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="foot"><span id="upd"></span> · <a href="#" id="refresh">רענון</a> <a href="#" id="sheet" target="_blank" rel="noopener" hidden>· פתיחת הגיליון</a></div>
+</div>
+
+<script>
+(function(){
+  var E = window.EVENT;
+  var $ = function(id){ return document.getElementById(id); };
+  var LS = { get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}}, set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}} };
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function norm(s){ return String(s||'').replace(/\s+/g,' ').trim(); }
+
+  // מזהה קצר וקבוע לכל שם — נכנס לקישורים במקום השם עצמו
+  function hid(s){
+    var u=new TextEncoder().encode(norm(s)), h=0x811c9dc5;
+    for(var i=0;i<u.length;i++){ h^=u[i]; h=Math.imul(h,0x01000193)>>>0; }
+    return h.toString(36);
+  }
+  // רישום בגיליון (למשל "נשלחה הזמנה")
+  function log(action,name,i){
+    if(!E.endpoint) return;
+    var body=JSON.stringify({action:action,name:name||'',i:i||'',dev:'admin',ua:'ניהול'});
+    try{ navigator.sendBeacon(E.endpoint,new Blob([body],{type:'text/plain;charset=utf-8'})); }catch(e){}
+  }
+
+  // המפתח מגיע בקישור: admin.html#k=...
+  var m = location.hash.match(/k=([^&]+)/);
+  if(m){ LS.set('bm_key', decodeURIComponent(m[1])); history.replaceState(null,'',location.pathname); }
+  var KEY = LS.get('bm_key')||'';
+
+  // ---------- לשוניות ----------
+  [].forEach.call(document.querySelectorAll('.tabs button'),function(b){
+    b.onclick=function(){
+      [].forEach.call(document.querySelectorAll('.tabs button'),function(x){x.classList.toggle('on',x===b);});
+      $('t-who').hidden = b.dataset.t!=='who'; $('t-send').hidden = b.dataset.t!=='send';
+      if(b.dataset.t==='who') load();
+    };
+  });
+
+  // ---------- הכיתוב ----------
+  var DEF_TPL = 'שלום {שם},\nנשמח לראותכם בשמחת הבר מצווה של בננו *אביגדור הלוי נ"י* 🎉\n\nיום רביעי ו\' בטבת תשפ"ז (16.12.26)\nקבלת אורחים 20:30 · אולם כרמים, גבעת זאב\n\n📅 הוספה ליומן:\n{יומן}\n\n📍 ניווט לאולם:\n{ניווט}\n\n✅ אישור הגעה:\n{אישור}\n\nיצחק לנדא ומשפחתו';
+  $('tpl').value = LS.get('bm_tpl2')||DEF_TPL;
+  $('tpl').addEventListener('input',function(){ LS.set('bm_tpl2',$('tpl').value); drawPreview(); });
+  $('tpl-reset').onclick=function(e){ e.preventDefault(); $('tpl').value=DEF_TPL; LS.set('bm_tpl2',DEF_TPL); drawPreview(); };
+
+  function caption(name){
+    var q = name ? '?i='+hid(name) : '';
+    var t = $('tpl').value;
+    if(!name) t = t.replace(/^[^\n]*\{שם\}[^\n]*\n/,'').replace(/\{שם\}/g,'');
+    return t.replace(/\{שם\}/g,name)
+      .replace(/\{יומן\}/g,E.siteUrl+'y'+q)
+      .replace(/\{ניווט\}/g,E.siteUrl+'n'+q)
+      .replace(/\{אישור\}/g,E.siteUrl+'r'+q);
+  }
+  function drawPreview(){
+    var g=guests(), name=g.length?g[0].name:'משפחת כהן';
+    // תצוגה דומה לוואטסאפ: *מודגש* וקישורים
+    $('pv').innerHTML = esc(caption(name))
+      .replace(/\*([^*\n]+)\*/g,'<b>$1</b>')
+      .replace(/(https:\/\/[^\s<]+)/g,'<a>$1</a>');
+  }
+
+  // ---------- התמונה לשיתוף ----------
+  var FILE=null;
+  fetch('invite.jpg').then(function(r){return r.blob();}).then(function(b){
+    FILE=new File([b],'הזמנה-אביגדור.jpg',{type:'image/jpeg'});
+    noteShare();
+  }).catch(function(){ noteShare(); });
+  function canShareFile(){ try{ return !!(FILE && navigator.canShare && navigator.canShare({files:[FILE]})); }catch(e){ return false; } }
+  function noteShare(){
+    $('share-note').innerHTML = canShareFile()
+      ? 'לוחצים "שליחה" ליד שם ← בוחרים וואטסאפ ← בוחרים את איש הקשר. נשלחת <b>התמונה עם הכיתוב מתחתיה</b>, עם קישורים אישיים ליומן, לניווט ולאישור הגעה.'
+      : 'הכי נוח לשלוח מהטלפון: פתחו את הדף הזה בטלפון, ו"שליחה" תשלח את <b>התמונה עם הכיתוב מתחתיה</b>. מהמחשב "שליחה" פותחת וואטסאפ עם הכיתוב בלבד, ואת התמונה מצרפים ידנית.';
+  }
+  function shareWith(text){
+    if(canShareFile()) return navigator.share({files:[FILE],text:text}).then(function(){return true;},function(){return false;});
+    return Promise.resolve(null);
+  }
+
+  // ---------- רשימת המוזמנים ----------
+  function guests(){
+    var seen={};
+    return ($('list').value||'').split(/\n/).map(function(l){
+      var p=l.split(/[,\t]/), name=norm(p[0]), phone=(p.slice(1).join('')||'').replace(/[^\d+]/g,'');
+      if(!name||seen[name]) return null; seen[name]=1;
+      return {name:name,phone:phone};
+    }).filter(Boolean);
+  }
+  $('list').value = LS.get('bm_list')||'';
+  $('list').addEventListener('input',function(){ LS.set('bm_list',$('list').value); drawSend(); drawPreview(); });
+  function waPhone(p){
+    p=(p||'').replace(/\D/g,''); if(!p) return '';
+    if(p.indexOf('972')===0) return p; if(p[0]==='0') return '972'+p.slice(1); return p;
+  }
+  var sent = JSON.parse(LS.get('bm_sent')||'{}');
+  function markSent(name){ sent[name]=1; LS.set('bm_sent',JSON.stringify(sent)); log('invite',name,hid(name)); setTimeout(drawSend,200); }
+  function drawSend(){
+    var g=guests(), tb=$('send-rows'); tb.innerHTML='';
+    if(!g.length){ tb.innerHTML='<tr><td colspan="3" class="m">כתבו מוזמנים ברשימה למעלה</td></tr>'; $('sent-count').textContent=''; return; }
+    var n=0;
+    g.forEach(function(x){
+      var tr=document.createElement('tr'); if(sent[x.name]){tr.className='sent';n++;}
+      tr.innerHTML='<td class="nm"></td><td class="hide-m"></td>'
+        +'<td style="text-align:left"><button class="btn wa" type="button">שליחה</button> <button class="btn lt" type="button">העתקה</button></td>';
+      tr.children[0].textContent=x.name;
+      if(sent[x.name]){ var s=document.createElement('span'); s.className='sm'; s.textContent='נשלח ✓'; tr.children[0].appendChild(s); }
+      tr.children[1].textContent=x.phone||'—';
+      var bs=tr.querySelectorAll('button');
+      bs[0].onclick=function(){
+        var text=caption(x.name);
+        shareWith(text).then(function(ok){
+          if(ok===null){ window.open('https://wa.me/'+waPhone(x.phone)+'?text='+encodeURIComponent(text),'_blank'); markSent(x.name); }
+          else if(ok){ markSent(x.name); }
+        });
+      };
+      bs[1].onclick=function(){ copy(caption(x.name), this); };
+      tb.appendChild(tr);
+    });
+    $('sent-count').textContent='נשלחו '+n+' מתוך '+g.length;
+  }
+  function copy(text, btn){
+    var done=function(){ var o=btn.textContent; btn.textContent='הועתק ✓'; setTimeout(function(){btn.textContent=o;},1500); };
+    function fb(){ var t=document.createElement('textarea'); t.value=text; document.body.appendChild(t); t.select(); try{document.execCommand('copy');}catch(e){} t.remove(); done(); }
+    if(navigator.clipboard) navigator.clipboard.writeText(text).then(done,fb); else fb();
+  }
+  $('gen-copy').onclick=function(){ copy(caption(''), this); };
+  $('gen-share').onclick=function(){
+    var text=caption(''), btn=this;
+    shareWith(text).then(function(ok){ if(ok===null){ copy(text, btn); alert('הכיתוב הועתק. שלחו את התמונה והדביקו אותו מתחתיה.'); } });
+  };
+
+  // ---------- מי הגיב ----------
+  var ROWS=[], filter='all';
+  function load(){
+    if(!E.endpoint){ $('msg').innerHTML='<div class="note">הדף עוד לא מחובר לגיליון. אחרי החיבור יופיעו כאן כל מי שהוסיף ליומן ואישר הגעה.</div>'; render(); return; }
+    if(!KEY){ $('msg').innerHTML='<div class="note err">חסר המפתח. פתחו את דף הניהול מהקישור המלא שקיבלתם.</div>'; return; }
+    var cb='cb'+Date.now(), s=document.createElement('script'), t=setTimeout(function(){ $('msg').innerHTML='<div class="note err">אין תשובה מהגיליון. נסו לרענן.</div>'; },15000);
+    window[cb]=function(d){
+      clearTimeout(t); delete window[cb]; s.remove();
+      if(d.error){ $('msg').innerHTML='<div class="note err">'+esc(d.error)+'</div>'; return; }
+      $('msg').innerHTML=''; ROWS=d.rows||[];
+      if(d.sheet && /^https:\/\//.test(d.sheet)){ $('sheet').href=d.sheet; $('sheet').hidden=false; }
+      $('upd').textContent='עודכן ב-'+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+      render();
+    };
+    s.src=E.endpoint+'?k='+encodeURIComponent(KEY)+'&cb='+cb+'&t='+Date.now();
+    s.onerror=function(){ clearTimeout(t); $('msg').innerHTML='<div class="note err">לא הצלחתי להגיע לגיליון.</div>'; };
+    document.body.appendChild(s);
+  }
+  $('refresh').onclick=function(e){ e.preventDefault(); load(); };
+  setInterval(function(){ if(!$('t-who').hidden) load(); },60000);
+
+  function people(){
+    var byId={}, byDev={}, P={};
+    guests().forEach(function(g){ byId[hid(g.name)]=g.name; });
+    ROWS.forEach(function(r){ if(r[3]==='נשלחה הזמנה' && r[2] && r[1]) byId[r[2]]=norm(r[1]); });
+    ROWS.forEach(function(r){ var nm=byId[r[2]]||norm(r[1]); if(nm && r[7] && r[7]!=='admin') byDev[r[7]]=nm; });
+    function get(key){ return P[key]||(P[key]={name:key,acted:false,cal:{},nav:{},rsvp:null,invited:false,last:0}); }
+    guests().forEach(function(g){ get(g.name).invited=true; });
+    ROWS.forEach(function(r){
+      var time=r[0], act=r[3], det=r[4], cnt=r[5], dev=r[7];
+      var key = byId[r[2]] || byDev[dev] || norm(r[1]) || ('בלי שם · '+String(dev||'').slice(0,4));
+      var p=get(key);
+      if(act==='נשלחה הזמנה'){ p.invited=true; return; }
+      p.acted=true; p.last=Math.max(p.last,time);
+      if(act==='הוסיף ליומן') p.cal[det||'יומן']=1;
+      else if(act==='ניווט') p.nav[det||'ניווט']=1;
+      else if(act==='אישור הגעה'){ if(!p.rsvp||time>=p.rsvp.time) p.rsvp={time:time,yes:det==='מגיעים',count:Number(cnt)||0}; }
+    });
+    return Object.keys(P).map(function(k){return P[k];});
+  }
+  function render(){
+    var L=people(), q=norm($('q').value), k={people:0,cal:0,yes:0,no:0,wait:0};
+    L.forEach(function(p){
+      if(Object.keys(p.cal).length) k.cal++;
+      if(p.rsvp&&p.rsvp.yes){k.yes++;k.people+=p.rsvp.count;}
+      if(p.rsvp&&!p.rsvp.yes) k.no++;
+      if(!p.acted) k.wait++;
+    });
+    ['people','cal','yes','no','wait'].forEach(function(x){ $('k-'+x).textContent=k[x]; });
+    var rows=L.filter(function(p){
+      if(q && p.name.indexOf(q)<0) return false;
+      if(filter==='cal') return Object.keys(p.cal).length>0;
+      if(filter==='yes') return p.rsvp&&p.rsvp.yes;
+      if(filter==='no') return p.rsvp&&!p.rsvp.yes;
+      if(filter==='none') return !p.acted;
+      return true;
+    }).sort(function(a,b){ return (b.acted-a.acted)||(b.last-a.last)||a.name.localeCompare(b.name,'he'); });
+    var tb=$('rows');
+    if(!rows.length){ tb.innerHTML='<tr><td colspan="4" class="m">'+(L.length?'אין אורחים בסינון הזה':'עוד אין תגובות')+'</td></tr>'; return; }
+    tb.innerHTML=rows.map(function(p){
+      var cal=Object.keys(p.cal), nav=Object.keys(p.nav);
+      var rs=p.rsvp?(p.rsvp.yes?'<span class="y">מגיעים · '+p.rsvp.count+'</span>':'<span class="n">לא מגיעים</span>'):'<span class="m">—</span>';
+      return '<tr><td class="nm">'+esc(p.name)+(!p.acted?'<span class="sm">'+(p.invited?'עוד לא לחץ':'')+'</span>':'')+'</td>'
+        +'<td>'+(cal.length?'<span class="y">✓</span><span class="sm">'+esc(cal.join(', '))+'</span>':'<span class="m">—</span>')+'</td>'
+        +'<td>'+rs+'</td>'
+        +'<td class="hide-m">'+(nav.length?esc(nav.join(', ')):'<span class="m">—</span>')+'</td></tr>';
+    }).join('');
+  }
+  [].forEach.call(document.querySelectorAll('.chip'),function(c){
+    c.onclick=function(){ filter=c.dataset.f; [].forEach.call(document.querySelectorAll('.chip'),function(x){x.classList.toggle('on',x===c);}); render(); };
+  });
+  $('q').addEventListener('input',render);
+
+  noteShare(); drawSend(); drawPreview();
+})();
+</script>
+</body>
+</html>

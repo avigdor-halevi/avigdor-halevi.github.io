@@ -1,0 +1,28 @@
+/* עיצוב נקי ופשוט לדפי ההזמנה */
+:root{--ink:#14254f;--gold:#b8913f;--bg:#f7f3ea;--line:#e6dcc6;--ok:#1d7a4a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);
+  min-height:100vh;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:460px;margin:0 auto;padding:22px 18px calc(32px + env(safe-area-inset-bottom))}
+.thumb{display:block;width:120px;margin:4px auto 16px;border-radius:10px;box-shadow:0 6px 20px rgba(20,37,79,.18)}
+.thumb.big{width:100%;border-radius:14px}
+h1{font-family:"Frank Ruhl Libre",Georgia,serif;font-weight:700;font-size:28px;text-align:center;line-height:1.25}
+.sub{text-align:center;font-size:16px;line-height:1.6;opacity:.8;margin:8px 0 22px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;margin-top:12px;border-radius:14px;
+  border:none;font:inherit;font-size:18px;font-weight:700;text-decoration:none;cursor:pointer;
+  background:var(--ink);color:#fff}
+.btn.light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn svg{width:24px;height:24px;flex:none}
+.btn:active{transform:scale(.98)}
+.wait{text-align:center;font-size:15px;opacity:.6;margin-top:18px}
+label{display:block;font-size:15px;font-weight:700;margin:18px 2px 8px}
+input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid #cfc3a6;font:inherit;font-size:18px;background:#fff;color:var(--ink)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{padding:14px;border-radius:12px;border:1px solid #cfc3a6;background:#fff;font:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stepper{display:flex;align-items:center;justify-content:center;gap:26px}
+.stepper button{width:52px;height:52px;border-radius:50%;border:1px solid #cfc3a6;background:#fff;font-size:28px;color:var(--ink);cursor:pointer}
+.stepper b{font-size:40px;min-width:56px;text-align:center}
+.done{text-align:center;padding-top:10px}
+.done .mark{width:72px;height:72px;border-radius:50%;background:var(--ok);color:#fff;font-size:40px;line-height:72px;margin:0 auto 14px}
+.foot{text-align:center;font-size:14px;opacity:.55;margin-top:28px}

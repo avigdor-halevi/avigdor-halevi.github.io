@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Landau//BarMitzva//HE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bar-mitzva-avigdor-20261216@landau
+DTSTAMP:20261210T120000Z
+DTSTART:20261216T183000Z
+DTEND:20261216T213000Z
+SUMMARY:בר המצווה של אביגדור הלוי נ"י
+LOCATION:אולם כרמים\, רח' אמנון ותמר 4\, גבעת זאב
+DESCRIPTION:בשבח והודיה להשי"ת\, נשמח לראותכם בשמחת הבר מצווה של אביגדור הלוי נ"י.\nקבלת אורחים 20:30\n\nיצחק לנדא ומשפחתו
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:מחר — בר המצווה של אביגדור
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:הערב — בר המצווה של אביגדור\, אולם כרמים
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
