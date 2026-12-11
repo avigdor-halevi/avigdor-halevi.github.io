@@ -15,7 +15,7 @@ window.EVENT = {
   mapQuery: 'אולם כרמים, אמנון ותמר 4, גבעת זאב',
   title: 'בר המצווה של אביגדור הלוי נ"י',
   // כתובת הדף באינטרנט (לקישורים האישיים)
-  siteUrl: 'https://chp-migun.github.io/avigdor/',
+  siteUrl: 'https://avigdor-halevi.github.io/',
   // כתובת סקריפט הגיליון (Apps Script). ריק = לא נרשם כלום
   endpoint: 'https://script.google.com/macros/s/AKfycbzYLx1KublRbzhwYcIoLuA9Oz5qKfmRtC-djybKbj7FXdgkK4_Hrj6we7Cov0YmdGsz/exec'
 };
