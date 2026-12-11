@@ -77,15 +77,10 @@
   #halo:before{content:"";position:absolute;inset:0;background:rgba(240,186,78,.55)}
   #halo i{position:absolute;left:50%;top:50%;width:185%;aspect-ratio:1;transform:translate(-50%,-50%);will-change:transform;
     background:conic-gradient(from 0deg,rgba(243,190,80,0) 0deg,rgba(243,190,80,0) 215deg,rgba(243,186,70,.95) 318deg,#fff4c8 340deg,rgba(243,186,70,.9) 352deg,rgba(243,190,80,0) 360deg)}
-  #tefg{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity 1.8s;will-change:transform;
-    transform:translate(calc(-100vh + .8vh),0);filter:drop-shadow(100vh 0 .9vh rgba(240,182,66,.95))}
-  .halo #halo,.halo #tefg{opacity:1}
+  .halo #halo{opacity:1}
   .halo #halo i{animation:hspin 7s linear infinite}
-  .halo #tefg{animation:htef 7s linear infinite}
   @keyframes hspin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-  @keyframes htef{0%,100%{transform:translate(calc(-100vh + .8vh),0)}25%{transform:translate(-100vh,.8vh)}
-    50%{transform:translate(calc(-100vh - .8vh),0)}75%{transform:translate(-100vh,-.8vh)}}
-  @media (prefers-reduced-motion:reduce){.halo #halo i,.halo #tefg{animation:none}}
+  @media (prefers-reduced-motion:reduce){.halo #halo i{animation:none}}
   /* אחרי שההזמנה יצאה: המעטפה כולה (גוף, כיס, דש, חותם וצל) מסתובבת מעט ימינה סביב מרכז ההזמנה. ההזזה לכל חלק מחושבת בקוד */
   .tilt #oshadow,.tilt #body,.tilt #pocket,.tilt #fshadow,.tilt #flap,.tilt #sbot{rotate:6deg;translate:var(--tx,0px) var(--ty,0px);
     transition:rotate 1.7s cubic-bezier(.4,0,.2,1),translate 1.7s cubic-bezier(.4,0,.2,1)}
@@ -144,7 +139,7 @@
     <div id="card">
       <img id="fl1" class="fl" src="env2/flowers-l.webp" alt=""><img id="fl2" class="fl" src="env2/flowers-r.webp" alt=""><div id="halo"><i></i></div>
       <img id="inv" src="env2/invite-clean.jpg" alt="הזמנה לבר המצווה של אביגדור הלוי נ&quot;י — יום רביעי ו' בטבת תשפ&quot;ז (16.12.26), אולם כרמים, רח' אמנון ותמר 4, גבעת זאב, קבלת אורחים 20:30">
-      <div id="tefw"><img id="tefg" src="env2/tefillin2.webp" alt=""><img id="tef" src="env2/tefillin2.webp" alt=""></div>
+      <div id="tefw"><img id="tef" src="env2/tefillin2.webp" alt=""></div>
     </div>
     <img id="pocket" class="env" src="env2/pocket2.webp" alt="">
     <img id="fshadow" class="env" src="env2/flap-shadow.webp" alt="">
