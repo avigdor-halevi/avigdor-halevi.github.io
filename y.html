@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>הוספה ליומן — בר המצווה של אביגדור</title>
-<meta property="og:title" content="הוספה ליומן — בר המצווה של אביגדור הלוי נ&quot;י">
+<meta property="og:title" content="הוספה ליומן — בר המצווה של אביגדור הלוי לנדא נ&quot;י">
 <meta property="og:description" content="יום רביעי ו' בטבת תשפ&quot;ז (16.12.26) · 20:30 · אולם כרמים, גבעת זאב">
 <meta property="og:image" content="https://avigdor-halevi.github.io/og.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700&family=Heebo:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 <script src="common.js"></script>
 </head>
 <body>
 <div class="wrap">
   <img class="thumb" src="invite.jpg" alt="">
   <h1>הוספה ליומן</h1>
-  <p class="sub">בר המצווה של אביגדור הלוי נ"י<br>יום רביעי, 16.12.26 · 20:30<br>אולם כרמים, גבעת זאב</p>
+  <p class="sub">בר המצווה של אביגדור הלוי לנדא נ"י<br>יום רביעי, 16.12.26 · 20:30<br>אולם כרמים, גבעת זאב</p>
 
-  <a class="btn" id="apple" href="event.ics">
+  <a class="btn" id="apple" href="event.ics?v=2">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.7 1.3-2.7s-2.5-1-2.4-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>
     יומן אייפון / אאוטלוק
   </a>
@@ -35,13 +35,13 @@
   g.href = BM.googleCal;
   var isApple = /iPhone|iPad|Macintosh/.test(navigator.userAgent), isAndroid = /Android/.test(navigator.userAgent);
   if(!isApple){ a.parentNode.insertBefore(g, a); g.className='btn'; a.className='btn light'; }
-  a.addEventListener('click', function(e){ e.preventDefault(); BM.go('event.ics','calendar','אייפון/אאוטלוק'); });
+  a.addEventListener('click', function(e){ e.preventDefault(); BM.go('event.ics?v=2','calendar','אייפון/אאוטלוק'); });
   g.addEventListener('click', function(e){ e.preventDefault(); BM.go(BM.googleCal,'calendar','גוגל'); });
   // בטלפון — פותח לבד את היומן המתאים. הכפתורים נשארים אם לא נפתח.
   if(isApple && /iPhone|iPad/.test(navigator.userAgent) || isAndroid){
     document.getElementById('wait').textContent = 'פותח את היומן…';
     setTimeout(function(){
-      BM.go(isAndroid ? BM.googleCal : 'event.ics', 'calendar', isAndroid ? 'גוגל' : 'אייפון/אאוטלוק');
+      BM.go(isAndroid ? BM.googleCal : 'event.ics?v=2', 'calendar', isAndroid ? 'גוגל' : 'אייפון/אאוטלוק');
       document.getElementById('wait').textContent = 'לא נפתח? לחצו על אחד הכפתורים';
     }, 600);
   }
