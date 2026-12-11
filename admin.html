@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ניהול ההזמנה — בר המצווה של אביגדור</title>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <style>
   :root{--ink:#14254f;--bg:#f7f3ea;--line:#e6dcc6;--ok:#1d7a4a;--no:#a33}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -77,7 +77,7 @@
   <div class="preview"><div class="bubble"><img src="envelope.jpg" alt=""><pre id="pv"></pre></div></div>
 
   <h2>4. לקבוצה או לרשימת תפוצה (בלי שם)</h2>
-  <p class="hint">שולחים את התמונה ומדביקים את הכיתוב מתחתיה. מי שילחץ מכאן יתבקש לכתוב את שמו רק באישור ההגעה.</p>
+  <p class="hint">שולחים את התמונה ומדביקים את הכיתוב מתחתיה. לחיצות מהכיתוב הכללי יופיעו "בלי שם".</p>
   <div class="bar" style="margin-top:8px">
     <button class="btn dk" id="gen-share">שיתוף התמונה עם הכיתוב</button>
     <button class="btn lt" id="gen-copy">העתקת הכיתוב</button>
@@ -86,30 +86,28 @@
 
   <h2>נוסח הכיתוב</h2>
   <textarea id="tpl" rows="15"></textarea>
-  <p class="hint">{שם} — שם המוזמן · {פרטים} {יומן} {ניווט} {אישור} — הקישורים האישיים שלו. <a href="#" id="tpl-reset">לחזור לנוסח המקורי</a></p>
+  <p class="hint">{שם} — שם המוזמן · {פרטים} {יומן} {ניווט} — הקישורים האישיים שלו. <a href="#" id="tpl-reset">לחזור לנוסח המקורי</a></p>
 </div>
 
 <!-- ===== מי הגיב ===== -->
 <div class="wrap" id="t-who" hidden>
   <div id="msg"></div>
   <div class="kpis">
-    <div class="kpi main"><b id="k-people">0</b><span>משתתפים שאישרו</span></div>
-    <div class="kpi"><b id="k-cal">0</b><span>הוסיפו ליומן</span></div>
-    <div class="kpi"><b id="k-yes">0</b><span>אישרו הגעה</span></div>
-    <div class="kpi"><b id="k-no">0</b><span>לא יגיעו</span></div>
+    <div class="kpi main"><b id="k-cal">0</b><span>הוסיפו ליומן</span></div>
+    <div class="kpi"><b id="k-open">0</b><span>פתחו את ההזמנה</span></div>
+    <div class="kpi"><b id="k-nav">0</b><span>ניווטו לאולם</span></div>
     <div class="kpi"><b id="k-wait">0</b><span>עוד לא לחצו</span></div>
   </div>
   <div class="bar">
     <button class="chip on" data-f="all">כולם</button>
     <button class="chip" data-f="cal">הוסיפו ליומן</button>
-    <button class="chip" data-f="yes">מגיעים</button>
-    <button class="chip" data-f="no">לא מגיעים</button>
+    <button class="chip" data-f="nocal">לא הוסיפו ליומן</button>
     <button class="chip" data-f="none">עוד לא לחצו</button>
     <span class="grow"></span>
     <input class="search" id="q" placeholder="חיפוש שם">
   </div>
   <table>
-    <thead><tr><th>שם</th><th>יומן</th><th>אישור הגעה</th><th class="hide-m">ניווט</th></tr></thead>
+    <thead><tr><th>שם</th><th>הזמנה</th><th>יומן</th><th>ניווט</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
   <div class="foot"><span id="upd"></span> · <a href="#" id="refresh">רענון</a> <a href="#" id="sheet" target="_blank" rel="noopener" hidden>· פתיחת הגיליון</a></div>
@@ -151,10 +149,10 @@
   });
 
   // ---------- הכיתוב ----------
-  var DEF_TPL = 'לכבוד {שם}\n\n✨ *אביגדור הלוי נ"י* ✨\nבשבח והודיה להשי"ת, אנו שמחים להזמינכם להשתתף בשמחת הבר מצווה של בננו\n\nיום רביעי, ו\' בטבת תשפ"ז — 16.12.26\nאולם כרמים, גבעת זאב · קבלת אורחים 20:30\n\nלפרטים 👇\n{פרטים}\n\nהוספה ליומן 👇\n{יומן}\n\nניווט לאולם 👇\n{ניווט}\n\nאישור הגעה 👇\n{אישור}\n\nנשמח לראותכם בשמחתנו!\nיצחק לנדא ומשפחתו';
-  $('tpl').value = LS.get('bm_tpl3')||DEF_TPL;
-  $('tpl').addEventListener('input',function(){ LS.set('bm_tpl3',$('tpl').value); drawPreview(); });
-  $('tpl-reset').onclick=function(e){ e.preventDefault(); $('tpl').value=DEF_TPL; LS.set('bm_tpl3',DEF_TPL); drawPreview(); };
+  var DEF_TPL = 'לכבוד {שם}\n\n✨ *אביגדור הלוי נ"י* ✨\nבשבח והודיה להשי"ת, אנו שמחים להזמינכם להשתתף בשמחת הבר מצווה של בננו\n\nיום רביעי, ו\' בטבת תשפ"ז — 16.12.26\nאולם כרמים, גבעת זאב · קבלת אורחים 20:30\n\nלפרטים 👇\n{פרטים}\n\nהוספה ליומן 👇\n{יומן}\n\nניווט לאולם 👇\n{ניווט}\n\nנשמח לראותכם בשמחתנו!\nיצחק לנדא ומשפחתו';
+  $('tpl').value = LS.get('bm_tpl4')||DEF_TPL;
+  $('tpl').addEventListener('input',function(){ LS.set('bm_tpl4',$('tpl').value); drawPreview(); });
+  $('tpl-reset').onclick=function(e){ e.preventDefault(); $('tpl').value=DEF_TPL; LS.set('bm_tpl4',DEF_TPL); drawPreview(); };
 
   function caption(name){
     var q = name ? '?i='+hid(name) : '';
@@ -184,7 +182,7 @@
   function canShareFile(){ try{ return !!(FILE && navigator.canShare && navigator.canShare({files:[FILE]})); }catch(e){ return false; } }
   function noteShare(){
     $('share-note').innerHTML = canShareFile()
-      ? 'לוחצים "שליחה" ליד שם ← בוחרים וואטסאפ ← בוחרים את איש הקשר. נשלחת <b>התמונה עם הכיתוב מתחתיה</b>, עם קישורים אישיים ליומן, לניווט ולאישור הגעה.'
+      ? 'לוחצים "שליחה" ליד שם ← בוחרים וואטסאפ ← בוחרים את איש הקשר. נשלחת <b>התמונה עם הכיתוב מתחתיה</b>, עם קישורים אישיים להזמנה, ליומן ולניווט.'
       : 'הכי נוח לשלוח מהטלפון: פתחו את הדף הזה בטלפון, ו"שליחה" תשלח את <b>התמונה עם הכיתוב מתחתיה</b>. מהמחשב "שליחה" פותחת וואטסאפ עם הכיתוב בלבד, ואת התמונה מצרפים ידנית.';
   }
   function shareWith(text){
@@ -247,7 +245,7 @@
   // ---------- מי הגיב ----------
   var ROWS=[], filter='all';
   function load(){
-    if(!E.endpoint){ $('msg').innerHTML='<div class="note">הדף עוד לא מחובר לגיליון. אחרי החיבור יופיעו כאן כל מי שהוסיף ליומן ואישר הגעה.</div>'; render(); return; }
+    if(!E.endpoint){ $('msg').innerHTML='<div class="note">הדף עוד לא מחובר לגיליון. אחרי החיבור יופיעו כאן כל מי שפתח את ההזמנה והוסיף ליומן.</div>'; render(); return; }
     if(!KEY){ $('msg').innerHTML='<div class="note err">חסר המפתח. פתחו את דף הניהול מהקישור המלא שקיבלתם.</div>'; return; }
     var cb='cb'+Date.now(), s=document.createElement('script'), t=setTimeout(function(){ $('msg').innerHTML='<div class="note err">אין תשובה מהגיליון. נסו לרענן.</div>'; },15000);
     window[cb]=function(d){
@@ -270,7 +268,7 @@
     guests().forEach(function(g){ byId[hid(g.name)]=g.name; });
     ROWS.forEach(function(r){ if(r[3]==='נשלחה הזמנה' && r[2] && r[1]) byId[r[2]]=norm(r[1]); });
     ROWS.forEach(function(r){ var nm=byId[r[2]]||norm(r[1]); if(nm && r[7] && r[7]!=='admin') byDev[r[7]]=nm; });
-    function get(key){ return P[key]||(P[key]={name:key,acted:false,cal:{},nav:{},rsvp:null,invited:false,last:0}); }
+    function get(key){ return P[key]||(P[key]={name:key,acted:false,opened:false,cal:{},nav:{},invited:false,last:0}); }
     guests().forEach(function(g){ get(g.name).invited=true; });
     ROWS.forEach(function(r){
       var time=r[0], act=r[3], det=r[4], cnt=r[5], dev=r[7];
@@ -280,24 +278,23 @@
       p.acted=true; p.last=Math.max(p.last,time);
       if(act==='הוסיף ליומן') p.cal[det||'יומן']=1;
       else if(act==='ניווט') p.nav[det||'ניווט']=1;
-      else if(act==='אישור הגעה'){ if(!p.rsvp||time>=p.rsvp.time) p.rsvp={time:time,yes:det==='מגיעים',count:Number(cnt)||0}; }
+      else if(act==='פתח את ההזמנה') p.opened=true;
     });
     return Object.keys(P).map(function(k){return P[k];});
   }
   function render(){
-    var L=people(), q=norm($('q').value), k={people:0,cal:0,yes:0,no:0,wait:0};
+    var L=people(), q=norm($('q').value), k={cal:0,open:0,nav:0,wait:0};
     L.forEach(function(p){
       if(Object.keys(p.cal).length) k.cal++;
-      if(p.rsvp&&p.rsvp.yes){k.yes++;k.people+=p.rsvp.count;}
-      if(p.rsvp&&!p.rsvp.yes) k.no++;
+      if(p.opened) k.open++;
+      if(Object.keys(p.nav).length) k.nav++;
       if(!p.acted) k.wait++;
     });
-    ['people','cal','yes','no','wait'].forEach(function(x){ $('k-'+x).textContent=k[x]; });
+    ['cal','open','nav','wait'].forEach(function(x){ $('k-'+x).textContent=k[x]; });
     var rows=L.filter(function(p){
       if(q && p.name.indexOf(q)<0) return false;
       if(filter==='cal') return Object.keys(p.cal).length>0;
-      if(filter==='yes') return p.rsvp&&p.rsvp.yes;
-      if(filter==='no') return p.rsvp&&!p.rsvp.yes;
+      if(filter==='nocal') return !Object.keys(p.cal).length;
       if(filter==='none') return !p.acted;
       return true;
     }).sort(function(a,b){ return (b.acted-a.acted)||(b.last-a.last)||a.name.localeCompare(b.name,'he'); });
@@ -305,11 +302,10 @@
     if(!rows.length){ tb.innerHTML='<tr><td colspan="4" class="m">'+(L.length?'אין אורחים בסינון הזה':'עוד אין תגובות')+'</td></tr>'; return; }
     tb.innerHTML=rows.map(function(p){
       var cal=Object.keys(p.cal), nav=Object.keys(p.nav);
-      var rs=p.rsvp?(p.rsvp.yes?'<span class="y">מגיעים · '+p.rsvp.count+'</span>':'<span class="n">לא מגיעים</span>'):'<span class="m">—</span>';
       return '<tr><td class="nm">'+esc(p.name)+(!p.acted?'<span class="sm">'+(p.invited?'עוד לא לחץ':'')+'</span>':'')+'</td>'
+        +'<td>'+(p.opened?'<span class="y">✓</span>':'<span class="m">—</span>')+'</td>'
         +'<td>'+(cal.length?'<span class="y">✓</span><span class="sm">'+esc(cal.join(', '))+'</span>':'<span class="m">—</span>')+'</td>'
-        +'<td>'+rs+'</td>'
-        +'<td class="hide-m">'+(nav.length?esc(nav.join(', ')):'<span class="m">—</span>')+'</td></tr>';
+        +'<td>'+(nav.length?'<span class="y">✓</span><span class="sm">'+esc(nav.join(', '))+'</span>':'<span class="m">—</span>')+'</td></tr>';
     }).join('');
   }
   [].forEach.call(document.querySelectorAll('.chip'),function(c){
