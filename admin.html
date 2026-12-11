@@ -74,14 +74,14 @@
   <table><thead><tr><th>שם</th><th class="hide-m">טלפון</th><th></th></tr></thead><tbody id="send-rows"></tbody></table>
 
   <h2>3. כך זה ייראה בוואטסאפ</h2>
-  <div class="preview"><div class="bubble"><img src="envelope3.jpg" alt=""><pre id="pv"></pre></div></div>
+  <div class="preview"><div class="bubble"><img src="envelope4.jpg" alt=""><pre id="pv"></pre></div></div>
 
   <h2>4. לקבוצה או לרשימת תפוצה (בלי שם)</h2>
   <p class="hint">שולחים את התמונה ומדביקים את הכיתוב מתחתיה. לחיצות מהכיתוב הכללי יופיעו "בלי שם".</p>
   <div class="bar" style="margin-top:8px">
     <button class="btn dk" id="gen-share">שיתוף התמונה עם הכיתוב</button>
     <button class="btn lt" id="gen-copy">העתקת הכיתוב</button>
-    <a class="btn lt" href="envelope3.jpg" download="הזמנה-אביגדור.jpg">הורדת התמונה</a>
+    <a class="btn lt" href="envelope4.jpg" download="הזמנה-אביגדור.jpg">הורדת התמונה</a>
   </div>
 
   <h2>נוסח הכיתוב</h2>
@@ -175,7 +175,7 @@
 
   // ---------- התמונה לשיתוף ----------
   var FILE=null;
-  fetch('envelope3.jpg').then(function(r){return r.blob();}).then(function(b){
+  fetch('envelope4.jpg').then(function(r){return r.blob();}).then(function(b){
     FILE=new File([b],'הזמנה-אביגדור.jpg',{type:'image/jpeg'});
     noteShare();
   }).catch(function(){ noteShare(); });
