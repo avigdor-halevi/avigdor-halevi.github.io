@@ -63,11 +63,28 @@
   .up #card{transform:translateY(-104.5%)}
   .front #card{z-index:10;transform:translateY(2.2%) rotate(-1.3deg);box-shadow:0 8px 22px rgba(40,30,20,.30),0 1px 3px rgba(40,30,20,.25);
     transition:transform 1.5s cubic-bezier(.3,1.18,.45,1),box-shadow 1.2s}
+  /* פרחים בגוון המעטפה: צומחים מאחורי שתי הפינות העליונות של ההזמנה, ואחר כך נעים בעדינות */
+  .fl{width:18%;top:32.8%;z-index:9;opacity:0;pointer-events:none;filter:drop-shadow(0 .5vh .7vh rgba(40,30,20,.26))}
+  #fl1{left:22.1%;transform-origin:72% 96%;--r:16deg;--s:-1.1deg}
+  #fl2{left:59.9%;transform-origin:27% 96%;--r:-16deg;--s:1.1deg}
+  .bloom .fl{animation:grow 2.8s cubic-bezier(.2,.8,.25,1) forwards,sway 7s 2.8s ease-in-out infinite alternate}
+  .bloom #fl2{animation-delay:.35s,3.15s}
+  @keyframes grow{from{opacity:0;transform:translateY(12%) scale(.3) rotate(var(--r))}35%{opacity:1}to{opacity:1;transform:none}}
+  @keyframes sway{from{transform:rotate(0)}to{transform:rotate(var(--s))}}
+  @media (prefers-reduced-motion:reduce){.bloom .fl{animation:none;opacity:1}}
   .snap *{transition:none!important}
 
   /* הכיתוב מעל המעטפה והרמז מתחתיה */
   #to{position:absolute;left:0;right:0;top:19.3%;text-align:center;transition:opacity .6s;pointer-events:none}
-  #to img{display:inline-block;width:min(76vw,34vh);height:auto}
+  #to img{display:block;margin:0 auto;width:min(76vw,34vh);height:auto;opacity:0}
+  #to #t2{margin-top:1%}
+  /* הופעה רכה של המילים: השורה הראשונה עולה מתוך ערפל קל, והשם מתגלה לאט מימין לשמאל */
+  .tin #t1{animation:soft 2s .2s cubic-bezier(.25,.6,.3,1) forwards}
+  .tin #t2{-webkit-mask:linear-gradient(to left,#000 38%,transparent 62%) 0 0/300% 100% no-repeat;mask:linear-gradient(to left,#000 38%,transparent 62%) 0 0/300% 100% no-repeat;
+    animation:soft 2.2s 1s cubic-bezier(.25,.6,.3,1) forwards,wipe 3s 1s cubic-bezier(.4,0,.3,1) forwards}
+  @keyframes soft{from{opacity:0;transform:translateY(9px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+  @keyframes wipe{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}
+  @media (prefers-reduced-motion:reduce){#to img{opacity:1;animation:none!important;-webkit-mask:none!important;mask:none!important}}
   #hint{position:absolute;left:0;right:0;top:86.5%;text-align:center;font-size:clamp(14px,2vh,16px);color:#6a6052;
     transition:opacity .5s;pointer-events:none;animation:pulse 2.2s ease-in-out infinite}
   @keyframes pulse{50%{opacity:.4}}
@@ -109,13 +126,15 @@
       <img class="face in" src="env2/flap-in.webp" alt="">
       <img class="stop" src="env2/seal-top.webp" alt="">
     </div>
+    <img id="fl1" class="fl" src="env2/flowers-l.webp" alt="">
+    <img id="fl2" class="fl" src="env2/flowers-r.webp" alt="">
     <img id="sbot" class="seal" src="env2/seal-bottom.webp" alt="">
     <img id="sfull" class="seal" src="env2/seal.webp" alt="">
     <img id="scrack" class="seal" src="env2/seal-crack.webp" alt="">
     <img id="vposter" src="env2/open0.jpg" alt="">
     <video id="vid" muted playsinline webkit-playsinline preload="auto" src="env2/open.mp4"></video>
   </div>
-  <div id="to"><img src="env2/title.webp" alt="הזמנה לשמחת בר המצווה של אביגדור הלוי נ&quot;י"></div>
+  <div id="to"><img id="t1" src="env2/title6a.webp" alt="הזמנה לשמחת בר המצווה של"><img id="t2" src="env2/title6b.webp" alt="אביגדור הלוי נ&quot;י"></div>
   <div id="hint">נגיעה לפתיחת המעטפה</div>
 </div>
 
@@ -157,6 +176,14 @@
   }
   layout(); addEventListener('resize',layout);
 
+  // המילים שמעל המעטפה מופיעות ברכות, רק אחרי ששתי השורות נטענו
+  (function(){ var a=$('t1'), b=$('t2'), n=0, fired=false;
+    function go(){ if(fired) return; fired=true; on('tin'); }
+    function one(){ if(++n>=2) go(); }
+    [a,b].forEach(function(i){ if(i.complete&&i.naturalWidth) one(); else { i.addEventListener('load',one); i.addEventListener('error',one); } });
+    setTimeout(go,2500);
+  })();
+
   function music(play){
     if(play){ aud.volume=0; var p=aud.play(); if(p&&p.catch) p.catch(function(){});
       var v=0,t=setInterval(function(){ v+=.04; aud.volume=Math.min(.8,v); if(v>=.8) clearInterval(t); },80); }
@@ -171,6 +198,7 @@
     on('up');
     at(1750,function(){ on('front'); zoomed=true; layout(); });
     at(2950,function(){ on('pop'); });
+    at(4300,function(){ on('bloom'); });
     at(3500,function(){ on('done'); sparkle(); });
   }
   // פתיחה בהנפשה: סדק בחותם, החותם נשבר, והדש מסתובב למעלה
@@ -202,7 +230,7 @@
   function start(){
     if(started) return; started=true;
     on('go'); music(true);
-    if(reduce){ poster.style.display='none'; vid.style.display='none'; openState(); on('snap'); on('front'); on('pop'); zoomed=true; layout(); on('done'); return; }
+    if(reduce){ poster.style.display='none'; vid.style.display='none'; openState(); on('snap'); on('front'); on('pop'); on('bloom'); zoomed=true; layout(); on('done'); return; }
     openByVideo();
   }
   view.addEventListener('click',function(){ if(!started) start(); });
