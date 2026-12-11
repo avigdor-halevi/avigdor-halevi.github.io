@@ -74,19 +74,19 @@
   <table><thead><tr><th>שם</th><th class="hide-m">טלפון</th><th></th></tr></thead><tbody id="send-rows"></tbody></table>
 
   <h2>3. כך זה ייראה בוואטסאפ</h2>
-  <div class="preview"><div class="bubble"><img src="invite.jpg" alt=""><pre id="pv"></pre></div></div>
+  <div class="preview"><div class="bubble"><img src="envelope.jpg" alt=""><pre id="pv"></pre></div></div>
 
   <h2>4. לקבוצה או לרשימת תפוצה (בלי שם)</h2>
   <p class="hint">שולחים את התמונה ומדביקים את הכיתוב מתחתיה. מי שילחץ מכאן יתבקש לכתוב את שמו רק באישור ההגעה.</p>
   <div class="bar" style="margin-top:8px">
     <button class="btn dk" id="gen-share">שיתוף התמונה עם הכיתוב</button>
     <button class="btn lt" id="gen-copy">העתקת הכיתוב</button>
-    <a class="btn lt" href="invite.jpg" download="הזמנה-אביגדור.jpg">הורדת התמונה</a>
+    <a class="btn lt" href="envelope.jpg" download="הזמנה-אביגדור.jpg">הורדת התמונה</a>
   </div>
 
   <h2>נוסח הכיתוב</h2>
   <textarea id="tpl" rows="15"></textarea>
-  <p class="hint">{שם} — שם המוזמן · {יומן} {ניווט} {אישור} — הקישורים האישיים שלו. <a href="#" id="tpl-reset">לחזור לנוסח המקורי</a></p>
+  <p class="hint">{שם} — שם המוזמן · {פרטים} {יומן} {ניווט} {אישור} — הקישורים האישיים שלו. <a href="#" id="tpl-reset">לחזור לנוסח המקורי</a></p>
 </div>
 
 <!-- ===== מי הגיב ===== -->
@@ -151,16 +151,18 @@
   });
 
   // ---------- הכיתוב ----------
-  var DEF_TPL = 'שלום {שם},\nנשמח לראותכם בשמחת הבר מצווה של בננו *אביגדור הלוי נ"י* 🎉\n\nיום רביעי ו\' בטבת תשפ"ז (16.12.26)\nקבלת אורחים 20:30 · אולם כרמים, גבעת זאב\n\n📅 הוספה ליומן:\n{יומן}\n\n📍 ניווט לאולם:\n{ניווט}\n\n✅ אישור הגעה:\n{אישור}\n\nיצחק לנדא ומשפחתו';
-  $('tpl').value = LS.get('bm_tpl2')||DEF_TPL;
-  $('tpl').addEventListener('input',function(){ LS.set('bm_tpl2',$('tpl').value); drawPreview(); });
-  $('tpl-reset').onclick=function(e){ e.preventDefault(); $('tpl').value=DEF_TPL; LS.set('bm_tpl2',DEF_TPL); drawPreview(); };
+  var DEF_TPL = 'לכבוד {שם}\n\n✨ *אביגדור הלוי נ"י* ✨\nבשבח והודיה להשי"ת, אנו שמחים להזמינכם להשתתף בשמחת הבר מצווה של בננו\n\nיום רביעי, ו\' בטבת תשפ"ז — 16.12.26\nאולם כרמים, גבעת זאב · קבלת אורחים 20:30\n\nלפרטים 👇\n{פרטים}\n\nהוספה ליומן 👇\n{יומן}\n\nניווט לאולם 👇\n{ניווט}\n\nאישור הגעה 👇\n{אישור}\n\nנשמח לראותכם בשמחתנו!\nיצחק לנדא ומשפחתו';
+  $('tpl').value = LS.get('bm_tpl3')||DEF_TPL;
+  $('tpl').addEventListener('input',function(){ LS.set('bm_tpl3',$('tpl').value); drawPreview(); });
+  $('tpl-reset').onclick=function(e){ e.preventDefault(); $('tpl').value=DEF_TPL; LS.set('bm_tpl3',DEF_TPL); drawPreview(); };
 
   function caption(name){
     var q = name ? '?i='+hid(name) : '';
     var t = $('tpl').value;
-    if(!name) t = t.replace(/^[^\n]*\{שם\}[^\n]*\n/,'').replace(/\{שם\}/g,'');
+    // בלי שם: מוחקים את שורת הפנייה ואת השורה הריקה אחריה
+    if(!name) t = t.replace(/^[^\n]*\{שם\}[^\n]*\n\n?/,'').replace(/\{שם\}/g,'');
     return t.replace(/\{שם\}/g,name)
+      .replace(/\{פרטים\}/g,E.siteUrl+q)
       .replace(/\{יומן\}/g,E.siteUrl+'y'+q)
       .replace(/\{ניווט\}/g,E.siteUrl+'n'+q)
       .replace(/\{אישור\}/g,E.siteUrl+'r'+q);
@@ -175,7 +177,7 @@
 
   // ---------- התמונה לשיתוף ----------
   var FILE=null;
-  fetch('invite.jpg').then(function(r){return r.blob();}).then(function(b){
+  fetch('envelope.jpg').then(function(r){return r.blob();}).then(function(b){
     FILE=new File([b],'הזמנה-אביגדור.jpg',{type:'image/jpeg'});
     noteShare();
   }).catch(function(){ noteShare(); });
