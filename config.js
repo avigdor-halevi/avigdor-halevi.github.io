@@ -17,5 +17,5 @@ window.EVENT = {
   // כתובת הדף באינטרנט (לקישורים האישיים)
   siteUrl: 'https://chp-migun.github.io/avigdor/',
   // כתובת סקריפט הגיליון (Apps Script). ריק = לא נרשם כלום
-  endpoint: ''
+  endpoint: 'https://script.google.com/macros/s/AKfycbzYLx1KublRbzhwYcIoLuA9Oz5qKfmRtC-djybKbj7FXdgkK4_Hrj6we7Cov0YmdGsz/exec'
 };
