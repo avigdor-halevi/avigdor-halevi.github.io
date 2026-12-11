@@ -53,6 +53,8 @@
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
   #vid{inset:0;width:100%;height:100%;object-fit:cover;z-index:20;opacity:0;pointer-events:none;
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  /* פיסת רקע נקייה עם צל רך, שמכסה את הרצועה החתוכה שמתחת למעטפה בסרטון ובתמונה הראשונה שלו */
+  #vpatch{left:21.3889%;top:80.3646%;width:57.1296%;height:2.5000%;z-index:21;pointer-events:none}
 
   /* שלבי הפתיחה */
   .crack #scrack{opacity:1}
@@ -138,13 +140,13 @@
   <div id="scene">
     <img id="bg" src="env2/bg.jpg" alt="">
     <img id="oshadow" src="env2/open-shadow.webp" alt="">
-    <img id="body" class="env" src="env2/body.webp" alt="">
+    <img id="body" class="env" src="env2/body2.webp" alt="">
     <div id="card">
       <img id="fl1" class="fl" src="env2/flowers-l.webp" alt=""><img id="fl2" class="fl" src="env2/flowers-r.webp" alt=""><div id="halo"><i></i></div>
       <img id="inv" src="env2/invite-clean.jpg" alt="הזמנה לבר המצווה של אביגדור הלוי נ&quot;י — יום רביעי ו' בטבת תשפ&quot;ז (16.12.26), אולם כרמים, רח' אמנון ותמר 4, גבעת זאב, קבלת אורחים 20:30">
       <div id="tefw"><img id="tefg" src="env2/tefillin2.webp" alt=""><img id="tef" src="env2/tefillin2.webp" alt=""></div>
     </div>
-    <img id="pocket" class="env" src="env2/pocket.webp" alt="">
+    <img id="pocket" class="env" src="env2/pocket2.webp" alt="">
     <img id="fshadow" class="env" src="env2/flap-shadow.webp" alt="">
     <div id="flap" class="env">
       <img class="face out" src="env2/flap-out.webp" alt="">
@@ -155,6 +157,7 @@
     <img id="sfull" class="seal" src="env2/seal.webp" alt="">
     <img id="scrack" class="seal" src="env2/seal-crack.webp" alt="">
     <img id="vposter" src="env2/open0.jpg" alt="">
+    <img id="vpatch" src="env2/vpatch.webp" alt="">
     <video id="vid" muted playsinline webkit-playsinline preload="auto" src="env2/open.mp4"></video>
   </div>
   <div id="to"><img id="t1" src="env2/title6a.webp" alt="הזמנה לשמחת בר המצווה של"><img id="t2" src="env2/title6b.webp" alt="אביגדור הלוי נ&quot;י"></div>
@@ -246,14 +249,15 @@
     at(900+1750,cardOut);
   }
   // פתיחה בסרטון אמיתי של המעטפה. בסופו עוברים בלי קפיצה לחלקים עצמם, וההזמנה יוצאת
-  var poster=$('vposter');
+  var poster=$('vposter'), patch=$('vpatch');
+  function patchOff(){ if(patch) patch.style.display='none'; }
   function openState(){ on('snap'); on('broken'); on('lift'); on('behind'); on('opened'); void scene.offsetWidth; root.classList.remove('snap'); }
   function openByVideo(){
     var began=false, over=false;
     function end(){ if(over) return; over=true; openState(); poster.style.display='none';
-      vid.style.transition='opacity .5s'; void vid.offsetWidth; vid.style.opacity=0; at(250,cardOut); }
+      vid.style.transition='opacity .5s'; void vid.offsetWidth; vid.style.opacity=0; at(600,patchOff); at(250,cardOut); }
     function giveUp(){ if(began||over) return; over=true; try{ vid.pause(); }catch(e){} vid.style.display='none';
-      poster.style.opacity=0; at(350,openByMotion); }
+      poster.style.opacity=0; at(450,patchOff); at(350,openByMotion); }
     vid.addEventListener('playing',function(){ if(began||over) return; began=true; vid.style.opacity=1;
       at(150,function(){ poster.style.display='none'; }); at(6000,end); });
     vid.addEventListener('ended',end);
@@ -265,7 +269,7 @@
   function start(){
     if(started) return; started=true;
     on('go'); music(true);
-    if(reduce){ poster.style.display='none'; vid.style.display='none'; openState(); on('snap'); on('front'); on('pop'); on('bloom'); on('halo'); zoomed=true; layout(); on('tilt'); on('done'); return; }
+    if(reduce){ poster.style.display='none'; vid.style.display='none'; patchOff(); openState(); on('snap'); on('front'); on('pop'); on('bloom'); on('halo'); zoomed=true; layout(); on('tilt'); on('done'); return; }
     openByVideo();
   }
   view.addEventListener('click',function(){ if(!started) start(); });
