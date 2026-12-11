@@ -32,10 +32,12 @@
   #card img{display:block;-webkit-user-drag:none;user-select:none}
   #inv{width:100%;height:100%}
   /* התפילין: חפץ נפרד שיושב בפינת ההזמנה (חתוך לגבולות הדף), ובסוף נפרש החוצה, גדל ונח מתחת לשם */
-  #tef{position:absolute;left:-22.747%;top:79.361%;width:61.687%;height:auto;transform-origin:0 0;pointer-events:none;z-index:2;
-    -webkit-clip-path:inset(0 0 15.9% 36.9%);clip-path:inset(0 0 15.9% 36.9%);filter:drop-shadow(0 0 0 rgba(25,18,10,0));
-    transition:transform 1.7s cubic-bezier(.3,1.15,.4,1),clip-path 1.7s cubic-bezier(.3,.8,.4,1),-webkit-clip-path 1.7s cubic-bezier(.3,.8,.4,1),filter 1.3s}
-  .pop #tef{transform:translate(24%,37.2%) scale(1.3);-webkit-clip-path:inset(-25%);clip-path:inset(-25%);filter:drop-shadow(0 1.4vh 1.2vh rgba(25,18,10,.40))}
+  #tefw{position:absolute;left:-22.747%;top:79.361%;width:61.687%;transform-origin:0 0;pointer-events:none;z-index:2;
+    -webkit-clip-path:inset(0 0 15.9% 36.9%);clip-path:inset(0 0 15.9% 36.9%);
+    transition:transform 1.7s cubic-bezier(.3,1.15,.4,1),clip-path 1.7s cubic-bezier(.3,.8,.4,1),-webkit-clip-path 1.7s cubic-bezier(.3,.8,.4,1)}
+  #tef{position:relative;width:100%;height:auto;filter:drop-shadow(0 0 0 rgba(25,18,10,0));transition:filter 1.3s}
+  .pop #tefw{transform:translate(24%,37.2%) scale(1.3);-webkit-clip-path:inset(-25%);clip-path:inset(-25%)}
+  .pop #tef{filter:drop-shadow(0 1.4vh 1.2vh rgba(25,18,10,.40))}
   #pocket{top:41.667%;z-index:5}
   #fshadow{top:41.667%;z-index:7;transition:opacity .7s}
   #flap{top:41.667%;height:17.240%;z-index:8;transform-origin:50% 0;transform-style:preserve-3d;
@@ -64,6 +66,24 @@
   .up #card{transform:translateY(-104.5%)}
   .front #card{z-index:10;transform:translateY(2.2%);box-shadow:0 8px 22px rgba(40,30,20,.30),0 1px 3px rgba(40,30,20,.25);
     transition:transform 1.5s cubic-bezier(.3,1.18,.45,1),box-shadow 1.2s}
+  /* הילה: אור זהוב רך סביב קצה ההזמנה, וקרן אור שמקיפה אותה לאט. סביב התפילין צללית זהובה שנעה במעגל.
+     הכל נע רק בהזזה ובסיבוב, בלי טשטוש שמתחדש בכל רגע, כדי שירוץ חלק גם בטלפון פשוט */
+  #halo{position:absolute;inset:-3% -4%;z-index:-2;overflow:hidden;opacity:0;pointer-events:none;transition:opacity 1.8s;
+    -webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 3%,#000 97%,transparent);
+    -webkit-mask-composite:source-in;
+    mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 3%,#000 97%,transparent);mask-composite:intersect}
+  #halo:before{content:"";position:absolute;inset:0;background:rgba(240,186,78,.55)}
+  #halo i{position:absolute;left:50%;top:50%;width:185%;aspect-ratio:1;transform:translate(-50%,-50%);will-change:transform;
+    background:conic-gradient(from 0deg,rgba(243,190,80,0) 0deg,rgba(243,190,80,0) 215deg,rgba(243,186,70,.95) 318deg,#fff4c8 340deg,rgba(243,186,70,.9) 352deg,rgba(243,190,80,0) 360deg)}
+  #tefg{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity 1.8s;will-change:transform;
+    transform:translate(calc(-100vh + .8vh),0);filter:drop-shadow(100vh 0 .9vh rgba(240,182,66,.95))}
+  .halo #halo,.halo #tefg{opacity:1}
+  .halo #halo i{animation:hspin 7s linear infinite}
+  .halo #tefg{animation:htef 7s linear infinite}
+  @keyframes hspin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  @keyframes htef{0%,100%{transform:translate(calc(-100vh + .8vh),0)}25%{transform:translate(-100vh,.8vh)}
+    50%{transform:translate(calc(-100vh - .8vh),0)}75%{transform:translate(-100vh,-.8vh)}}
+  @media (prefers-reduced-motion:reduce){.halo #halo i,.halo #tefg{animation:none}}
   /* אחרי שההזמנה יצאה: המעטפה כולה (גוף, כיס, דש, חותם וצל) מסתובבת מעט ימינה סביב מרכז ההזמנה. ההזזה לכל חלק מחושבת בקוד */
   .tilt #oshadow,.tilt #body,.tilt #pocket,.tilt #fshadow,.tilt #flap,.tilt #sbot{rotate:6deg;translate:var(--tx,0px) var(--ty,0px);
     transition:rotate 1.7s cubic-bezier(.4,0,.2,1),translate 1.7s cubic-bezier(.4,0,.2,1)}
@@ -120,9 +140,9 @@
     <img id="oshadow" src="env2/open-shadow.webp" alt="">
     <img id="body" class="env" src="env2/body.webp" alt="">
     <div id="card">
-      <img id="fl1" class="fl" src="env2/flowers-l.webp" alt=""><img id="fl2" class="fl" src="env2/flowers-r.webp" alt="">
+      <img id="fl1" class="fl" src="env2/flowers-l.webp" alt=""><img id="fl2" class="fl" src="env2/flowers-r.webp" alt=""><div id="halo"><i></i></div>
       <img id="inv" src="env2/invite-clean.jpg" alt="הזמנה לבר המצווה של אביגדור הלוי נ&quot;י — יום רביעי ו' בטבת תשפ&quot;ז (16.12.26), אולם כרמים, רח' אמנון ותמר 4, גבעת זאב, קבלת אורחים 20:30">
-      <img id="tef" src="env2/tefillin2.webp" alt="">
+      <div id="tefw"><img id="tefg" src="env2/tefillin2.webp" alt=""><img id="tef" src="env2/tefillin2.webp" alt=""></div>
     </div>
     <img id="pocket" class="env" src="env2/pocket.webp" alt="">
     <img id="fshadow" class="env" src="env2/flap-shadow.webp" alt="">
@@ -175,16 +195,18 @@
       var dx=Px-(e.offsetLeft+e.offsetWidth/2), dy=Py-(e.offsetTop+(id==='flap'?0:e.offsetHeight/2));
       e.style.setProperty('--tx',(dx-(dx*c-dy*sn)).toFixed(2)+'px'); e.style.setProperty('--ty',(dy-(dx*sn+dy*c)).toFixed(2)+'px'); });
   }
-  // גודל הסצנה והתקריב שבסוף: ההזמנה כמעט ברוחב המסך, והמעטפה כולה מעל הכפתורים
+  // גודל הסצנה והתקריב שבסוף: הכל נכנס שלם במסך — המעטפה המסובבת, הפרחים והתפילין — ומעל הכפתורים.
+  // הזר השמאלי יוצא 37% מרוחב ההזמנה שמאלה, והמעטפה 14.5% ימינה; במסך צר מזיזים מעט ימינה כדי למרכז את הכל
   function layout(){
     var H=view.clientHeight, W=view.clientWidth, sw=H*9/16;
     scene.style.perspective=(H*1.7)+'px'; scene.style.perspectiveOrigin='50% 30%';
     tiltCalc();
     if(!zoomed){ scene.style.transform='translateX(-50%)'; return; }
     var bar=$('bar').offsetHeight||84, free=H-bar-10;
-    var s=Math.min(0.84*W/(0.49676*sw), free/(0.653*H));
+    var s=Math.min(0.98*W/(1.515*0.49676*sw), free/(0.653*H));
     var ty=10+free/2-s*0.5705*H;
-    scene.style.transform='translateX(-50%) translateY('+ty+'px) scale('+s+')';
+    var cw=s*0.49676*sw, tx=Math.max(0, 0.01*W-(W/2-0.855*cw));
+    scene.style.transform='translateX(-50%) translateX('+tx.toFixed(1)+'px) translateY('+ty+'px) scale('+s+')';
   }
   layout(); addEventListener('resize',layout);
 
@@ -211,6 +233,7 @@
     at(1750,function(){ on('front'); zoomed=true; layout(); on('tilt'); });
     at(2950,function(){ on('pop'); });
     at(4300,function(){ on('bloom'); });
+    at(5200,function(){ on('halo'); });
     at(3500,function(){ on('done'); sparkle(); });
   }
   // פתיחה בהנפשה: סדק בחותם, החותם נשבר, והדש מסתובב למעלה
@@ -242,7 +265,7 @@
   function start(){
     if(started) return; started=true;
     on('go'); music(true);
-    if(reduce){ poster.style.display='none'; vid.style.display='none'; openState(); on('snap'); on('front'); on('pop'); on('bloom'); zoomed=true; layout(); on('tilt'); on('done'); return; }
+    if(reduce){ poster.style.display='none'; vid.style.display='none'; openState(); on('snap'); on('front'); on('pop'); on('bloom'); on('halo'); zoomed=true; layout(); on('tilt'); on('done'); return; }
     openByVideo();
   }
   view.addEventListener('click',function(){ if(!started) start(); });
