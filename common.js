@@ -34,8 +34,9 @@
     id:id, dev:dev, ua:ua, LS:LS, log:log, go:go, link:link,
     googleCal: 'https://calendar.google.com/calendar/render?action=TEMPLATE'
       +'&text='+encodeURIComponent(E.title)+'&dates='+E.gStart+'/'+E.gEnd+'&ctz=Asia/Jerusalem'
-      +'&details='+encodeURIComponent(details)+'&location='+encodeURIComponent(E.hall+', '+E.address),
-    waze: 'https://waze.com/ul?q='+encodeURIComponent('אמנון ותמר 4 גבעת זאב')+'&navigate=yes',
-    gmaps: 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(E.mapQuery)
+      +'&details='+encodeURIComponent(details)+'&location='+encodeURIComponent(E.address+' ('+E.hall+')'),
+    // ניווט לנקודה מדויקת, לא לפי שם — יש "אולם כרמים" גם בבית שמש
+    waze: 'https://waze.com/ul?ll='+E.lat+','+E.lng+'&navigate=yes',
+    gmaps: 'https://www.google.com/maps/dir/?api=1&destination='+E.lat+','+E.lng
   };
 })();
